@@ -1,0 +1,250 @@
+/* ═══════════════════════════════════════════════
+   LOGIN CAPTURE MODAL — Travellari
+   ═══════════════════════════════════════════════ */
+
+/* ── Overlay ─────────────────────────────────── */
+#trav-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: rgba(0, 0, 0, 0.85);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  padding: 1rem;
+}
+
+#trav-modal-overlay.trav-modal--visible {
+  opacity: 1;
+}
+
+#trav-modal-overlay.trav-modal--hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* ── Card ─────────────────────────────────────── */
+#trav-modal-card {
+  background: #1a3c2e;
+  border-radius: 20px;
+  padding: 2.5rem 2rem 2rem;
+  width: 100%;
+  max-width: 440px;
+  box-shadow:
+    0 24px 80px rgba(0, 0, 0, 0.6),
+    0 0 0 1px rgba(255, 255, 255, 0.06);
+  transform: scale(0.88);
+  transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+#trav-modal-card::before {
+  content: '';
+  position: absolute;
+  top: -60px;
+  right: -60px;
+  width: 180px;
+  height: 180px;
+  background: radial-gradient(circle, rgba(244, 98, 42, 0.18) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+#trav-modal-overlay.trav-modal--visible #trav-modal-card {
+  transform: scale(1);
+}
+
+/* ── Logo ─────────────────────────────────────── */
+#trav-modal-logo {
+  font-family: 'Bebas Neue', 'Arial Narrow', Arial, sans-serif;
+  font-size: 2rem;
+  letter-spacing: 0.06em;
+  color: #f5f0e8;
+  margin-bottom: 1.5rem;
+  display: block;
+}
+
+#trav-modal-logo span {
+  color: #f4622a;
+}
+
+/* ── Headline & subtext ──────────────────────── */
+#trav-modal-headline {
+  font-family: 'Bebas Neue', 'Arial Narrow', Arial, sans-serif;
+  font-size: clamp(1.6rem, 4vw, 2.1rem);
+  line-height: 1.1;
+  color: #f5f0e8;
+  margin: 0 0 0.6rem;
+}
+
+#trav-modal-sub {
+  font-family: 'DM Sans', system-ui, sans-serif;
+  font-size: 0.95rem;
+  color: rgba(245, 240, 232, 0.62);
+  margin: 0 0 1.75rem;
+  line-height: 1.5;
+}
+
+/* ── Form fields ─────────────────────────────── */
+.trav-modal-field {
+  margin-bottom: 1rem;
+  position: relative;
+}
+
+.trav-modal-field input {
+  width: 100%;
+  min-height: 52px;
+  padding: 0 1rem;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1.5px solid rgba(255, 255, 255, 0.14);
+  border-radius: 10px;
+  color: #f5f0e8;
+  font-family: 'DM Sans', system-ui, sans-serif;
+  font-size: 1rem;
+  outline: none;
+  box-sizing: border-box;
+  transition: border-color 0.25s, background 0.25s;
+  -webkit-appearance: none;
+}
+
+.trav-modal-field input::placeholder {
+  color: rgba(245, 240, 232, 0.35);
+}
+
+.trav-modal-field input:focus {
+  border-color: #f4622a;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.trav-modal-field input.trav-field--error {
+  border-color: #ef4444;
+}
+
+.trav-modal-error {
+  font-family: 'DM Sans', system-ui, sans-serif;
+  font-size: 0.8rem;
+  color: #ef4444;
+  margin-top: 0.3rem;
+  display: none;
+  padding-left: 0.25rem;
+}
+
+.trav-modal-error.trav-error--show {
+  display: block;
+}
+
+/* ── Submit button ───────────────────────────── */
+#trav-modal-btn {
+  width: 100%;
+  min-height: 52px;
+  margin-top: 0.25rem;
+  background: #f4622a;
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  font-family: 'DM Sans', system-ui, sans-serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.15s;
+  position: relative;
+  overflow: hidden;
+}
+
+#trav-modal-btn:hover {
+  background: #e8541e;
+  transform: translateY(-1px);
+}
+
+#trav-modal-btn:active {
+  transform: translateY(0);
+}
+
+/* Shimmer effect */
+#trav-modal-btn::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.18), transparent);
+  transition: left 0.5s ease;
+}
+#trav-modal-btn:hover::after {
+  left: 160%;
+}
+
+/* ── Fine print ──────────────────────────────── */
+#trav-modal-fine {
+  font-family: 'DM Sans', system-ui, sans-serif;
+  font-size: 0.75rem;
+  color: rgba(245, 240, 232, 0.38);
+  text-align: center;
+  margin-top: 1rem;
+  line-height: 1.5;
+}
+
+/* ═══════════════════════════════════════════════
+   TOAST NOTIFICATION
+   ═══════════════════════════════════════════════ */
+#trav-toast {
+  position: fixed;
+  bottom: 2rem;
+  left: 50%;
+  transform: translateX(-50%) translateY(120px);
+  z-index: 10000;
+  background: #1a3c2e;
+  border: 1px solid rgba(244, 98, 42, 0.4);
+  border-radius: 50px;
+  padding: 0.85rem 1.5rem;
+  font-family: 'DM Sans', system-ui, sans-serif;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #f5f0e8;
+  white-space: nowrap;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+  transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.45s ease;
+  opacity: 0;
+  pointer-events: none;
+}
+
+#trav-toast.trav-toast--show {
+  transform: translateX(-50%) translateY(0);
+  opacity: 1;
+}
+
+/* ═══════════════════════════════════════════════
+   MOBILE — bottom-sheet style
+   ═══════════════════════════════════════════════ */
+@media (max-width: 540px) {
+  #trav-modal-overlay {
+    align-items: flex-end;
+    padding: 0;
+  }
+
+  #trav-modal-card {
+    max-width: 100%;
+    border-radius: 20px 20px 0 0;
+    padding: 2rem 1.25rem 2.5rem;
+    transform: translateY(60px) scale(1);
+  }
+
+  #trav-modal-overlay.trav-modal--visible #trav-modal-card {
+    transform: translateY(0) scale(1);
+  }
+
+  #trav-toast {
+    bottom: 1rem;
+    font-size: 0.88rem;
+    padding: 0.75rem 1.2rem;
+    white-space: normal;
+    text-align: center;
+    max-width: 90vw;
+  }
+}

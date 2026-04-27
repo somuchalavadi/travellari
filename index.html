@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="theme-color" content="#1a3c2e">
+  <link rel="manifest" href="manifest.json">
+  <title>Travellari — Batch Trips from Bangalore | Group Travel, Trekking, Cycling</title>
+  <meta name="description" content="Travellari organizes curated 2-day batch trips from Bangalore for groups of ~10. Trekking, cycling, competitions. Book a slot and just show up. Weekend treks from Bangalore." />
+  <meta name="keywords" content="weekend treks from Bangalore, group travel Bangalore, batch trips Bangalore, trekking Bangalore, cycling trips Bangalore" />
+  <meta property="og:title" content="Travellari — Make Memories. Not Itineraries." />
+  <meta property="og:description" content="Curated batch trips from Bangalore. We plan everything, you just show up." />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/global.css" />
+  <link rel="stylesheet" href="css/login-modal.css" />
+  <link rel="stylesheet" href="css/booking-modal.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/pages/home.css" />
+  <link rel="stylesheet" href="css/mobile-app.css" />
+</head>
+<body>
+
+<!-- ══ Mobile Header (mobile only) ══ -->
+<header class="mobile-header" id="mobile-header">
+  <a href="index.html" class="mobile-header__logo">Travell<span>ari</span></a>
+  <div class="mobile-header__actions">
+    <button class="mobile-header__btn" id="mh-bell-btn" aria-label="Notifications">🔔</button>
+    <a href="profile.html" class="mobile-header__btn" aria-label="Profile">👤</a>
+  </div>
+</header>
+
+<!-- Page Transition Overlay -->
+<div class="page-transition" id="page-transition"></div>
+
+<!-- ═══════════════════ NAVIGATION ═══════════════════ -->
+<nav class="nav nav--transparent" id="main-nav" role="navigation" aria-label="Main navigation">
+  <div class="nav__inner">
+    <a href="index.html" class="nav__logo">Travell<span>ari</span></a>
+    <div class="nav__links">
+      <a href="trips.html" class="nav__link">Trips</a>
+      <a href="how-it-works.html" class="nav__link">How It Works</a>
+      <a href="activities.html" class="nav__link">Activities</a>
+      <a href="community.html" class="nav__link">Community</a>
+      <a href="about.html" class="nav__link">About</a>
+      <a href="contact.html" class="nav__link">FAQ</a>
+    </div>
+    <a href="trips.html" class="nav__cta btn-shimmer">Find Your Batch</a>
+    <button class="nav__burger" id="nav-burger" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- Mobile Menu -->
+<div class="nav__mobile" id="nav-mobile">
+  <a href="trips.html" class="nav__mobile-link">Trips</a>
+  <a href="how-it-works.html" class="nav__mobile-link">How It Works</a>
+  <a href="activities.html" class="nav__mobile-link">Activities</a>
+  <a href="community.html" class="nav__mobile-link">Community</a>
+  <a href="about.html" class="nav__mobile-link">About</a>
+  <a href="contact.html" class="nav__mobile-link">FAQ</a>
+  <a href="trips.html" class="btn btn--primary btn-shimmer" style="margin-top:1rem;">Find Your Batch →</a>
+</div>
+
+<!-- ═══════════════════ HERO ═══════════════════ -->
+<section class="hero" id="hero" aria-label="Hero">
+  <div class="hero__bg">
+    <img src="assets/hero-bg.jpg" alt="Group of travelers on a misty mountain trail" class="ken-burns" loading="eager" />
+  </div>
+  <div class="hero__overlay"></div>
+
+  <!-- Gritty texture overlay -->
+  <div class="hero__texture"></div>
+
+  <div class="hero__content container">
+    <p class="hero__eyebrow">🏔️ Bangalore's Most Real Group Trips</p>
+
+    <h1 class="hero__title hero__title--clamp" aria-label="Make Memories. Not Itineraries.">
+      <span class="hero-word">Make</span>
+      <span class="hero-word">Memories.</span>
+      <span class="hero-word accent">Not Itineraries.</span>
+    </h1>
+
+    <p class="hero__sub">
+      Curated batch trips from Bangalore — we plan everything, you just show up.
+      Trekking. Cycling. Competitions. Strangers become squad.
+    </p>
+
+    <div class="hero__ctas">
+      <a href="trips.html" class="btn btn--primary btn--lg btn-shimmer" id="hero-cta-primary">
+        Find Your Batch →
+      </a>
+      <a href="how-it-works.html" class="btn btn--outline btn--lg" id="hero-cta-secondary">
+        How It Works
+      </a>
+    </div>
+
+    <!-- Quick stats row -->
+    <div class="hero__stats">
+      <div class="hero__stat">
+        <span class="hero__stat-num" data-counter="500" data-suffix="+">500+</span>
+        <span class="hero__stat-label">Travelers</span>
+      </div>
+      <div class="hero__stat-divider"></div>
+      <div class="hero__stat">
+        <span class="hero__stat-num" data-counter="40" data-suffix="+">40+</span>
+        <span class="hero__stat-label">Trips Done</span>
+      </div>
+      <div class="hero__stat-divider"></div>
+      <div class="hero__stat">
+        <span class="hero__stat-num" data-counter="12" data-suffix="+">12+</span>
+        <span class="hero__stat-label">Destinations</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero__scroll hero__scroll--hide-mobile" aria-hidden="true">
+    <div class="hero__scroll-line"></div>
+    <span class="hero__scroll-text">Scroll</span>
+  </div>
+</section>
+
+<!-- ═══════════════════ UPCOMING TRIPS ═══════════════════ -->
+<section class="section bg-offwhite" id="upcoming-trips" aria-label="Upcoming Trips">
+  <div class="container">
+    <div class="section-header anim-fade-up">
+      <span class="section-label">Next Departures</span>
+      <h2 class="text-charcoal">Upcoming <span style="color:var(--sunrise)">Batches</span></h2>
+      <p>Pick your weekend. Your squad is already waiting.</p>
+    </div>
+
+    <div class="trips-grid stagger">
+      <!-- Card 1: Coorg -->
+      <article class="batch-card-wrap anim-fade-up" data-category="trek" data-difficulty="moderate">
+        <div class="batch-card">
+          <div class="batch-card__img-wrap">
+            <img src="assets/trip-trekking.jpg" alt="Coorg Trek" class="batch-card__img" loading="lazy" />
+            <div class="batch-card__img-overlay"></div>
+            <span class="batch-card__date-badge">MAY 3–4</span>
+            <span class="batch-card__difficulty tag tag--moderate">Moderate</span>
+          </div>
+          <div class="batch-card__body">
+            <h3 class="batch-card__destination">COORG</h3>
+            <p style="font-size:var(--text-sm);color:var(--warm-grey);margin:0">Coffee Trail & River Rapids</p>
+            <div class="batch-card__activities">
+              <span class="activity-icon" title="Trekking">🥾</span>
+              <span class="activity-icon" title="Cycling">🚴</span>
+              <span class="activity-icon" title="Competitions">🏆</span>
+            </div>
+            <div class="slot-counter" data-total="10" data-filled="7">
+              <div class="slot-counter__label">
+                <span class="slot-counter__text">7/10 slots filled</span>
+                <span class="slot-counter__num">3</span>
+              </div>
+              <div class="slot-counter__bar">
+                <div class="slot-counter__fill slot-counter__fill--warn"></div>
+              </div>
+            </div>
+          </div>
+          <div class="batch-card__footer">
+            <div>
+              <div class="batch-card__price">₹3,499</div>
+              <div class="batch-card__price-label">per person · all-in</div>
+            </div>
+            <button class="btn btn--primary btn-shimmer btn--sm" id="book-coorg"
+              onclick="openConfirmModal({trip:'Coorg',date:'May 3–4',price:'₹3,499',activity:'Coffee Trail &amp; River Rapids',difficulty:'Moderate'})">Book Now</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Card 2: Chikmagalur -->
+      <article class="batch-card-wrap anim-fade-up" data-category="trek" data-difficulty="hard">
+        <div class="batch-card">
+          <div class="batch-card__img-wrap">
+            <img src="assets/trip-camping.jpg" alt="Chikmagalur Trek" class="batch-card__img" loading="lazy" />
+            <div class="batch-card__img-overlay"></div>
+            <span class="batch-card__date-badge">MAY 10–11</span>
+            <span class="batch-card__difficulty tag tag--hard">Hard</span>
+          </div>
+          <div class="batch-card__body">
+            <h3 class="batch-card__destination">CHIKMAGALUR</h3>
+            <p style="font-size:var(--text-sm);color:var(--warm-grey);margin:0">Peak Hike & Sunrise Camp</p>
+            <div class="batch-card__activities">
+              <span class="activity-icon" title="Trekking">🥾</span>
+              <span class="activity-icon" title="Camping">⛺</span>
+              <span class="activity-icon" title="Competitions">🏆</span>
+            </div>
+            <div class="slot-counter" data-total="10" data-filled="9">
+              <div class="slot-counter__label">
+                <span class="slot-counter__text">9/10 slots filled</span>
+                <span class="slot-counter__num">1</span>
+              </div>
+              <div class="slot-counter__bar">
+                <div class="slot-counter__fill slot-counter__fill--urgent"></div>
+              </div>
+            </div>
+          </div>
+          <div class="batch-card__footer">
+            <div>
+              <div class="batch-card__price">₹3,999</div>
+              <div class="batch-card__price-label">per person · all-in</div>
+            </div>
+            <button class="btn btn--primary btn-shimmer btn--sm" id="book-chikmagalur"
+              onclick="openConfirmModal({trip:'Chikmagalur',date:'May 10–11',price:'₹3,999',activity:'Peak Hike &amp; Sunrise Camp',difficulty:'Hard'})">Book Now</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Card 3: Nandi Hills -->
+      <article class="batch-card-wrap anim-fade-up" data-category="cycle" data-difficulty="easy">
+        <div class="batch-card">
+          <div class="batch-card__img-wrap">
+            <img src="assets/trip-cycling.jpg" alt="Nandi Hills Cycle" class="batch-card__img" loading="lazy" />
+            <div class="batch-card__img-overlay"></div>
+            <span class="batch-card__date-badge">MAY 17–18</span>
+            <span class="batch-card__difficulty tag tag--easy">Easy</span>
+          </div>
+          <div class="batch-card__body">
+            <h3 class="batch-card__destination">NANDI HILLS</h3>
+            <p style="font-size:var(--text-sm);color:var(--warm-grey);margin:0">Dawn Cycle & Fog Run</p>
+            <div class="batch-card__activities">
+              <span class="activity-icon" title="Cycling">🚴</span>
+              <span class="activity-icon" title="Trail Run">🏃</span>
+              <span class="activity-icon" title="Competitions">🏆</span>
+            </div>
+            <div class="slot-counter" data-total="10" data-filled="4">
+              <div class="slot-counter__label">
+                <span class="slot-counter__text">4/10 slots filled</span>
+                <span class="slot-counter__num">6</span>
+              </div>
+              <div class="slot-counter__bar">
+                <div class="slot-counter__fill"></div>
+              </div>
+            </div>
+          </div>
+          <div class="batch-card__footer">
+            <div>
+              <div class="batch-card__price">₹2,499</div>
+              <div class="batch-card__price-label">per person · all-in</div>
+            </div>
+            <button class="btn btn--primary btn-shimmer btn--sm" id="book-nandi"
+              onclick="openConfirmModal({trip:'Nandi Hills',date:'May 17–18',price:'₹2,499',activity:'Dawn Cycle &amp; Fog Run',difficulty:'Easy'})">Book Now</button>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <div class="trips-cta anim-fade-up" style="text-align:center;margin-top:var(--space-10)">
+      <a href="trips.html" class="btn btn--outline-sunrise btn--lg" id="view-all-trips">
+        View All Upcoming Trips →
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════ HOW IT WORKS STRIP ═══════════════════ -->
+<section class="section section--dark" id="how-it-works-strip" aria-label="How it works">
+  <div class="container">
+    <div class="section-header anim-fade-up">
+      <span class="section-label">Simple as it gets</span>
+      <h2 class="text-offwhite">You just <span style="color:var(--sunrise)">Show Up.</span></h2>
+    </div>
+
+    <div class="how-steps-grid stagger">
+      <div class="how-step-mini anim-fade-up">
+        <div class="how-step-mini__num">01</div>
+        <div class="how-step-mini__icon">🔍</div>
+        <h4 class="how-step-mini__title">Browse Trips</h4>
+        <p class="how-step-mini__desc">Pick a date that works. Filter by trek, cycle, or difficulty. Easy.</p>
+      </div>
+      <div class="how-step-mini anim-fade-up">
+        <div class="how-step-mini__num">02</div>
+        <div class="how-step-mini__icon">🎟️</div>
+        <h4 class="how-step-mini__title">Book Your Slot</h4>
+        <p class="how-step-mini__desc">Solo or with friends. Pay online. Done in 2 minutes.</p>
+      </div>
+      <div class="how-step-mini anim-fade-up">
+        <div class="how-step-mini__num">03</div>
+        <div class="how-step-mini__icon">💬</div>
+        <h4 class="how-step-mini__title">Meet Your Batch</h4>
+        <p class="how-step-mini__desc">Group chat unlocked. 9 others already excited to meet you.</p>
+      </div>
+      <div class="how-step-mini anim-fade-up">
+        <div class="how-step-mini__num">04</div>
+        <div class="how-step-mini__icon">🎒</div>
+        <h4 class="how-step-mini__title">Pack & Show Up</h4>
+        <p class="how-step-mini__desc">We handle everything else. Pickup 5am. Chai on us.</p>
+      </div>
+    </div>
+
+    <div style="text-align:center;margin-top:var(--space-10)" class="anim-fade-up">
+      <a href="how-it-works.html" class="btn btn--outline" id="home-hiw-btn">Full Breakdown →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════ ACTIVITIES ═══════════════════ -->
+<section class="section bg-offwhite" id="activities-strip" aria-label="Activities">
+  <div class="container">
+    <div class="section-header section-header--center anim-fade-up">
+      <span class="section-label">What We Do</span>
+      <h2 class="text-charcoal">Trek it. Cycle it. <span style="color:var(--sunrise)">Win it.</span></h2>
+      <p>Every trip packs in multiple experiences. Never a dull moment.</p>
+    </div>
+
+    <div class="activities-grid stagger">
+      <div class="activity-card anim-bounce">
+        <div class="activity-card__icon">🥾</div>
+        <h3>TREKKING</h3>
+        <p>Certified guides. Verified trails. Muddy boots guaranteed. Western Ghats at its wildest.</p>
+      </div>
+      <div class="activity-card anim-bounce">
+        <div class="activity-card__icon">🚴</div>
+        <h3>CYCLING</h3>
+        <p>Dawn rides through mist. Valley roads that open up like dreams. Your legs will hate you. Your soul won't.</p>
+      </div>
+      <div class="activity-card anim-bounce">
+        <div class="activity-card__icon">🏆</div>
+        <h3>COMPETITIONS</h3>
+        <p>Team games, relay races, trivia nights. Strangers become rivals become friends.</p>
+      </div>
+      <div class="activity-card anim-bounce">
+        <div class="activity-card__icon">🎁</div>
+        <h3>PRIZES</h3>
+        <p>Win gear, vouchers, free trips. Top performers go on the leaderboard. Bragging rights: priceless.</p>
+      </div>
+    </div>
+
+    <div style="text-align:center;margin-top:var(--space-10)" class="anim-fade-up">
+      <a href="activities.html" class="btn btn--forest btn--lg" id="home-activities-btn">Explore Activities →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════ SOCIAL PROOF ═══════════════════ -->
+<section class="proof-strip" id="social-proof" aria-label="Social proof">
+  <div class="container">
+    <div class="proof-grid stagger">
+      <div class="stat-item anim-scale-in">
+        <span class="stat-num" data-counter="500" data-suffix="+">500+</span>
+        <span class="stat-label">Travelers & Counting</span>
+      </div>
+      <div class="stat-item anim-scale-in">
+        <span class="stat-num" data-counter="40" data-suffix="+">40+</span>
+        <span class="stat-label">Trips Completed</span>
+      </div>
+      <div class="stat-item anim-scale-in">
+        <span class="stat-num" data-counter="12" data-suffix="+">12+</span>
+        <span class="stat-label">Destinations Covered</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════ TESTIMONIALS ═══════════════════ -->
+<section class="section section--dark" id="testimonials" aria-label="Testimonials">
+  <div class="container">
+    <div class="section-header anim-fade-up">
+      <span class="section-label">Real Talk</span>
+      <h2 class="text-offwhite">They Said It Better <span style="color:var(--sunrise)">Than Us.</span></h2>
+    </div>
+
+    <div class="testimonials-grid stagger">
+      <blockquote class="testimonial anim-fade-up">
+        <p class="testimonial__text">"Came alone. Left with 9 friends. Still WhatsApp-ing every day. That's Travellari."</p>
+        <footer class="testimonial__author">
+          <span class="testimonial__avatar">🧔</span>
+          <div>
+            <strong class="testimonial__name">Arjun S.</strong>
+            <span class="testimonial__trip">Chikmagalur Sunrise Camp</span>
+          </div>
+        </footer>
+      </blockquote>
+      <blockquote class="testimonial anim-fade-up">
+        <p class="testimonial__text">"I was so done with the city. Two days in Coorg and my whole head rearranged itself."</p>
+        <footer class="testimonial__author">
+          <span class="testimonial__avatar">👩</span>
+          <div>
+            <strong class="testimonial__name">Priya M.</strong>
+            <span class="testimonial__trip">Coorg Coffee Trail</span>
+          </div>
+        </footer>
+      </blockquote>
+      <blockquote class="testimonial anim-fade-up">
+        <p class="testimonial__text">"Zero planning, zero stress. Just showed up at 5am and everything was sorted. Magic."</p>
+        <footer class="testimonial__author">
+          <span class="testimonial__avatar">👨</span>
+          <div>
+            <strong class="testimonial__name">Rohit K.</strong>
+            <span class="testimonial__trip">Nandi Hills Dawn Cycle</span>
+          </div>
+        </footer>
+      </blockquote>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════ PHOTO WALL ═══════════════════ -->
+<section class="section bg-offwhite" id="photo-wall" aria-label="Trip photos">
+  <div class="container">
+    <div class="section-header section-header--center anim-fade-up">
+      <span class="section-label">Real Moments</span>
+      <h2 class="text-charcoal">No filters. No <span style="color:var(--sunrise)">poses.</span></h2>
+    </div>
+    <div class="photo-mosaic anim-scale-in">
+      <div class="photo-mosaic__item">
+        <img src="assets/trip-trekking.jpg" alt="Group trekking" loading="lazy" />
+      </div>
+      <div class="photo-mosaic__item">
+        <img src="assets/trip-cycling.jpg" alt="Cycling at dawn" loading="lazy" />
+      </div>
+      <div class="photo-mosaic__item">
+        <img src="assets/trip-camping.jpg" alt="Campfire night" loading="lazy" />
+      </div>
+      <div class="photo-mosaic__item">
+        <img src="assets/hero-bg.jpg" alt="Misty trails" loading="lazy" />
+      </div>
+      <div class="photo-mosaic__item">
+        <img src="assets/activity-trek.jpg" alt="Sunrise hike" loading="lazy" />
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════ FOOTER ═══════════════════ -->
+<footer class="footer" role="contentinfo">
+  <svg class="footer__mountain" viewBox="0 0 1440 250" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0,250 L0,180 L120,120 L240,160 L360,80 L480,140 L600,60 L720,110 L840,50 L960,120 L1080,70 L1200,130 L1320,90 L1440,150 L1440,250 Z" fill="white"/>
+  </svg>
+  <div class="footer__inner container">
+    <div class="footer__grid">
+      <div>
+        <div class="footer__brand-name">Travell<span>ari</span></div>
+        <p class="footer__tagline">Built by Bangaloreans who were tired of planning trips alone. Every weekend, 10 strangers become one story.</p>
+        <div class="footer__socials" style="margin-top:var(--space-5)">
+          <a href="#" class="footer__social" aria-label="Instagram">📸</a>
+          <a href="#" class="footer__social" aria-label="WhatsApp">💬</a>
+          <a href="#" class="footer__social" aria-label="YouTube">📹</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer__col-title">Explore</div>
+        <div class="footer__links">
+          <a href="trips.html" class="footer__link">Upcoming Trips</a>
+          <a href="activities.html" class="footer__link">Activities</a>
+          <a href="community.html" class="footer__link">Leaderboard</a>
+          <a href="how-it-works.html" class="footer__link">How It Works</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer__col-title">Company</div>
+        <div class="footer__links">
+          <a href="about.html" class="footer__link">About Us</a>
+          <a href="contact.html" class="footer__link">Contact</a>
+          <a href="contact.html" class="footer__link">FAQ</a>
+          <a href="#" class="footer__link">Safety Promise</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer__col-title">Contact</div>
+        <div class="footer__links">
+          <a href="https://wa.me/919876543210" class="footer__link">WhatsApp Us</a>
+          <a href="mailto:hello@meetnmove.in" class="footer__link">hello@meetnmove.in</a>
+          <span class="footer__link">Bangalore, Karnataka</span>
+          <span class="footer__link" style="color:var(--sunrise);font-weight:600">SEO: weekend treks Bangalore</span>
+        </div>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <p class="footer__copy">© 2025 Travellari. Escape the traffic. Keep the chai. 🍵</p>
+      <div class="footer__links" style="flex-direction:row;gap:var(--space-6)">
+        <a href="#" class="footer__link" style="font-size:var(--text-xs)">Privacy Policy</a>
+        <a href="#" class="footer__link" style="font-size:var(--text-xs)">Terms</a>
+        <a href="#" class="footer__link" style="font-size:var(--text-xs)">Cancellation Policy</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- WhatsApp Sticky Button -->
+<a href="https://wa.me/919876543210?text=Hey%20Travellari!%20I%20want%20to%20book%20a%20trip."
+   class="whatsapp-btn" id="whatsapp-sticky" aria-label="Chat on WhatsApp" target="_blank" rel="noopener">
+  <div class="whatsapp-btn__pulse"></div>
+  <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.570-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347M12 0C5.373 0 0 5.373 0 12c0 2.122.553 4.107 1.515 5.832L0 24l6.335-1.48A11.934 11.934 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0"/>
+  </svg>
+</a>
+
+<!-- ══ Bottom Navigation (mobile only) ══ -->
+<nav class="bottom-nav" aria-label="App navigation">
+  <a href="index.html" class="bottom-nav__tab active" id="bnav-home">
+    <span class="bottom-nav__icon">🏠</span>
+    <span class="bottom-nav__label">Home</span>
+    <span class="bottom-nav__dot"></span>
+  </a>
+  <a href="trips.html" class="bottom-nav__tab" id="bnav-trips">
+    <span class="bottom-nav__icon">🏕️</span>
+    <span class="bottom-nav__label">Trips</span>
+    <span class="bottom-nav__dot"></span>
+  </a>
+  <a href="bookings.html" class="bottom-nav__tab" id="bnav-bookings">
+    <span class="bottom-nav__icon">🎟️</span>
+    <span class="bottom-nav__label">Bookings</span>
+    <span class="bottom-nav__dot"></span>
+  </a>
+  <a href="profile.html" class="bottom-nav__tab" id="bnav-profile">
+    <span class="bottom-nav__icon">👤</span>
+    <span class="bottom-nav__label">Profile</span>
+    <span class="bottom-nav__dot"></span>
+  </a>
+</nav>
+
+<script src="js/data.js"></script>
+<script src="js/slot-counter.js"></script>
+<script src="js/animations.js"></script>
+<script src="js/main.js"></script>
+<script src="js/login-modal.js" defer></script>
+<script src="js/booking-tracker.js" defer></script>
+<script src="js/booking-modal.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="theme-color" content="#1a3c2e">
+  <link rel="manifest" href="manifest.json">
+  <title>Activities — Trekking, Cycling, Competitions | Travellari Bangalore</title>
+  <meta name="description" content="Travellari activities: trekking, cycling, team competitions, and prizes. Every trip includes multiple experiences across Bangalore's best weekend destinations." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/global.css" />
+  <link rel="stylesheet" href="css/login-modal.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/mobile-app.css" />
+  <style>
+    .activity-section {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      min-height: 520px;
+      overflow: hidden;
+    }
+    .activity-section--reverse { direction: rtl; }
+    .activity-section--reverse > * { direction: ltr; }
+    .activity-section__img {
+      position: relative;
+      overflow: hidden;
+    }
+    .activity-section__img img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transition: transform 0.8s var(--ease-smooth);
+    }
+    .activity-section:hover .activity-section__img img { transform: scale(1.05); }
+    .activity-section__content {
+      padding: var(--space-16) var(--space-12);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .activity-section--dark .activity-section__content { background: var(--charcoal); }
+    .activity-section--forest .activity-section__content { background: var(--forest); }
+    .activity-section--offwhite .activity-section__content { background: var(--offwhite); }
+    .activity-big-icon {
+      font-size: 3.5rem;
+      margin-bottom: var(--space-4);
+      display: block;
+      animation: float 3s ease-in-out infinite;
+    }
+    .activity-section__title {
+      font-family: var(--font-display);
+      font-size: clamp(3rem, 6vw, 5rem);
+      line-height: 0.9;
+      margin-bottom: var(--space-4);
+    }
+    .activity-section__desc {
+      font-size: var(--text-base);
+      line-height: 1.8;
+      margin-bottom: var(--space-6);
+      max-width: 480px;
+    }
+    .activity-features {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-2);
+    }
+    .activity-feature {
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+      font-size: var(--text-sm);
+      font-weight: 600;
+    }
+    .activity-feature::before {
+      content: '→';
+      color: var(--sunrise);
+      font-size: var(--text-lg);
+    }
+    .activity-section--dark .activity-feature { color: rgba(245,240,232,0.7); }
+    .activity-section--forest .activity-feature { color: rgba(245,240,232,0.7); }
+    .activity-section--offwhite .activity-feature { color: var(--charcoal-lt); }
+    @media (max-width: 900px) {
+      .activity-section { grid-template-columns: 1fr; min-height: auto; }
+      .activity-section--reverse { direction: ltr; }
+      .activity-section__img { height: 280px; }
+      .activity-section__content { padding: var(--space-10) var(--space-6); }
+    }
+    /* Prize section */
+    .prizes-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--space-5);
+      margin-top: var(--space-8);
+    }
+    .prize-item {
+      text-align: center;
+      padding: var(--space-6);
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: var(--radius-lg);
+      transition: background 0.3s, transform 0.3s;
+    }
+    .prize-item:hover { background: rgba(244,98,42,0.08); transform: translateY(-4px); }
+    .prize-item__icon { font-size: 2.5rem; display: block; margin-bottom: var(--space-3); }
+    .prize-item__title { font-family: var(--font-display); font-size: var(--text-2xl); color: var(--offwhite); margin-bottom: var(--space-2); }
+    .prize-item__desc { font-size: var(--text-sm); color: rgba(245,240,232,0.5); }
+    @media (max-width: 768px) { .prizes-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+
+<header class="mobile-header" id="mobile-header">
+  <a href="index.html" class="mobile-header__logo">Travell<span>ari</span></a>
+  <div class="mobile-header__actions"><a href="profile.html" class="mobile-header__btn">👤</a></div>
+</header>
+
+<div class="page-transition" id="page-transition"></div>
+
+<nav class="nav nav--transparent" id="main-nav">
+  <div class="nav__inner">
+    <a href="index.html" class="nav__logo">Travell<span>ari</span></a>
+    <div class="nav__links">
+      <a href="trips.html" class="nav__link">Trips</a>
+      <a href="how-it-works.html" class="nav__link">How It Works</a>
+      <a href="activities.html" class="nav__link nav__link--active">Activities</a>
+      <a href="community.html" class="nav__link">Community</a>
+      <a href="about.html" class="nav__link">About</a>
+      <a href="contact.html" class="nav__link">FAQ</a>
+    </div>
+    <a href="trips.html" class="nav__cta btn-shimmer">Find Your Batch</a>
+    <button class="nav__burger" id="nav-burger"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+<div class="nav__mobile" id="nav-mobile">
+  <a href="trips.html" class="nav__mobile-link">Trips</a>
+  <a href="how-it-works.html" class="nav__mobile-link">How It Works</a>
+  <a href="activities.html" class="nav__mobile-link">Activities</a>
+  <a href="community.html" class="nav__mobile-link">Community</a>
+  <a href="about.html" class="nav__mobile-link">About</a>
+  <a href="contact.html" class="nav__mobile-link">FAQ</a>
+  <a href="trips.html" class="btn btn--primary btn-shimmer" style="margin-top:1rem;">Find Your Batch →</a>
+</div>
+
+<section class="page-hero">
+  <div class="page-hero__content container">
+    <span class="section-label anim-fade-up">What Awaits</span>
+    <h1 class="anim-fade-up">Trek. Cycle.<br /><span>Win. Repeat.</span></h1>
+    <p class="anim-fade-up">Every trip packs multiple raw experiences. From summit climbs to campfire nights.</p>
+  </div>
+</section>
+
+<!-- TREKKING -->
+<div class="activity-section">
+  <div class="activity-section__img anim-fade-right">
+    <img src="assets/activity-trek.jpg" alt="Trekking in Western Ghats" loading="lazy" />
+  </div>
+  <div class="activity-section__content activity-section--dark anim-fade-left">
+    <span class="activity-big-icon">🥾</span>
+    <h2 class="activity-section__title" style="color:var(--offwhite)">TREK<br /><span style="color:var(--sunrise)">IT.</span></h2>
+    <p class="activity-section__desc" style="color:rgba(245,240,232,0.65)">
+      Certified guides on every trail. From misty Mullayanagiri summits to thick shola forests.
+      Not a tourist trek — a real climb with real people.
+    </p>
+    <div class="activity-features">
+      <span class="activity-feature">Certified guides on every route</span>
+      <span class="activity-feature">Trails rated Easy → Hard</span>
+      <span class="activity-feature">Western Ghats UNESCO routes</span>
+      <span class="activity-feature">Night treks on select trips</span>
+    </div>
+  </div>
+</div>
+
+<!-- CYCLING -->
+<div class="activity-section activity-section--reverse">
+  <div class="activity-section__img anim-fade-left">
+    <img src="assets/trip-cycling.jpg" alt="Cycling at dawn" loading="lazy" />
+  </div>
+  <div class="activity-section__content activity-section--forest anim-fade-right">
+    <span class="activity-big-icon">🚴</span>
+    <h2 class="activity-section__title" style="color:var(--offwhite)">CYCLE<br /><span style="color:var(--sunrise)">IT.</span></h2>
+    <p class="activity-section__desc" style="color:rgba(245,240,232,0.65)">
+      Pre-dawn rides through mist-covered valleys. Railway tracks through tunnels.
+      Plantation roads that feel like a dream.
+      Your legs will ache. Worth every pedal.
+    </p>
+    <div class="activity-features">
+      <span class="activity-feature">Quality mountain bikes provided</span>
+      <span class="activity-feature">Helmets & safety gear included</span>
+      <span class="activity-feature">Scenic valley & plantation routes</span>
+      <span class="activity-feature">Railway track routes (Sakleshpur)</span>
+    </div>
+  </div>
+</div>
+
+<!-- COMPETITIONS -->
+<div class="activity-section">
+  <div class="activity-section__img anim-fade-right">
+    <img src="assets/trip-camping.jpg" alt="Team competition" loading="lazy" />
+  </div>
+  <div class="activity-section__content activity-section--dark anim-fade-left">
+    <span class="activity-big-icon">🏆</span>
+    <h2 class="activity-section__title" style="color:var(--offwhite)">COMPETE<br /><span style="color:var(--sunrise)">IT.</span></h2>
+    <p class="activity-section__desc" style="color:rgba(245,240,232,0.65)">
+      Every batch has team events. Relay races, orienteering challenges, campfire quiz nights.
+      Strangers become rivals. Rivals become friends. That's the whole point.
+    </p>
+    <div class="activity-features">
+      <span class="activity-feature">Team-based — no one gets left out</span>
+      <span class="activity-feature">Relay races & orienteering</span>
+      <span class="activity-feature">Campfire trivia nights</span>
+      <span class="activity-feature">Points go to your leaderboard rank</span>
+    </div>
+  </div>
+</div>
+
+<!-- PRIZES -->
+<section class="section section--dark" id="prizes">
+  <div class="container">
+    <div class="section-header section-header--center anim-fade-up">
+      <span class="section-label">Win Big</span>
+      <h2 class="text-offwhite">Performance Has <span style="color:var(--sunrise)">Rewards.</span></h2>
+      <p>Top performers get real prizes. Not participation trophies.</p>
+    </div>
+    <div class="prizes-grid stagger">
+      <div class="prize-item anim-scale-in">
+        <span class="prize-item__icon">🎒</span>
+        <div class="prize-item__title">GEAR VOUCHERS</div>
+        <p class="prize-item__desc">Trek gear, cycling accessories, camping equipment vouchers from our partner brands.</p>
+      </div>
+      <div class="prize-item anim-scale-in">
+        <span class="prize-item__icon">✈️</span>
+        <div class="prize-item__title">FREE TRIP SLOTS</div>
+        <p class="prize-item__desc">Win a free slot on the next batch trip. Monthly leaderboard toppers get priority.</p>
+      </div>
+      <div class="prize-item anim-scale-in">
+        <span class="prize-item__icon">🏅</span>
+        <div class="prize-item__title">ACHIEVEMENT BADGES</div>
+        <p class="prize-item__desc">Earn digital badges for your Travel Passport. Permanent bragging rights.</p>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:var(--space-10)" class="anim-fade-up">
+      <a href="community.html" class="btn btn--outline" id="view-leaderboard-btn">View Leaderboard →</a>
+    </div>
+  </div>
+</section>
+
+<section class="section bg-offwhite" style="text-align:center">
+  <div class="container">
+    <div class="anim-fade-up">
+      <span class="section-label">Ready to Rumble?</span>
+      <h2 class="text-charcoal" style="margin-bottom:var(--space-5)">Pick Your Activity.<br /><span style="color:var(--sunrise)">Book Your Batch.</span></h2>
+      <a href="trips.html" class="btn btn--primary btn--lg btn-shimmer" id="activities-cta">Browse All Trips →</a>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <svg class="footer__mountain" viewBox="0 0 1440 250" preserveAspectRatio="none"><path d="M0,250 L0,180 L120,120 L240,160 L360,80 L480,140 L600,60 L720,110 L840,50 L960,120 L1080,70 L1200,130 L1320,90 L1440,150 L1440,250 Z" fill="white"/></svg>
+  <div class="footer__inner container">
+    <div class="footer__grid">
+      <div><div class="footer__brand-name">Travell<span>ari</span></div><p class="footer__tagline">Built by Bangaloreans who were tired of planning trips alone.</p></div>
+      <div><div class="footer__col-title">Explore</div><div class="footer__links"><a href="trips.html" class="footer__link">Upcoming Trips</a><a href="activities.html" class="footer__link">Activities</a><a href="community.html" class="footer__link">Leaderboard</a></div></div>
+      <div><div class="footer__col-title">Company</div><div class="footer__links"><a href="about.html" class="footer__link">About Us</a><a href="contact.html" class="footer__link">Contact</a></div></div>
+      <div><div class="footer__col-title">Contact</div><div class="footer__links"><a href="https://wa.me/919876543210" class="footer__link">WhatsApp Us</a><a href="mailto:hello@meetnmove.in" class="footer__link">hello@meetnmove.in</a></div></div>
+    </div>
+    <div class="footer__bottom"><p class="footer__copy">© 2025 Travellari. Escape the traffic. Keep the chai. 🍵</p></div>
+  </div>
+</footer>
+
+<a href="https://wa.me/919876543210?text=Hey%20Travellari!%20I%20want%20to%20book%20a%20trip." class="whatsapp-btn" aria-label="Chat on WhatsApp" target="_blank" rel="noopener">
+  <div class="whatsapp-btn__pulse"></div>
+  <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.570-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347M12 0C5.373 0 0 5.373 0 12c0 2.122.553 4.107 1.515 5.832L0 24l6.335-1.48A11.934 11.934 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0"/></svg>
+</a>
+
+<nav class="bottom-nav" aria-label="App navigation">
+  <a href="index.html" class="bottom-nav__tab"><span class="bottom-nav__icon">🏠</span><span class="bottom-nav__label">Home</span><span class="bottom-nav__dot"></span></a>
+  <a href="trips.html" class="bottom-nav__tab"><span class="bottom-nav__icon">🏕️</span><span class="bottom-nav__label">Trips</span><span class="bottom-nav__dot"></span></a>
+  <a href="bookings.html" class="bottom-nav__tab"><span class="bottom-nav__icon">🎟️</span><span class="bottom-nav__label">Bookings</span><span class="bottom-nav__dot"></span></a>
+  <a href="profile.html" class="bottom-nav__tab"><span class="bottom-nav__icon">👤</span><span class="bottom-nav__label">Profile</span><span class="bottom-nav__dot"></span></a>
+</nav>
+
+<script src="js/animations.js"></script>
+<script src="js/main.js"></script>
+<script src="js/login-modal.js" defer></script>
+</body>
+</html>

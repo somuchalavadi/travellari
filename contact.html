@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="theme-color" content="#1a3c2e">
+  <link rel="manifest" href="manifest.json">
+  <title>Contact & FAQ — Travellari Batch Trips Bangalore</title>
+  <meta name="description" content="Questions about Travellari batch trips from Bangalore? Read our FAQ or contact us directly on WhatsApp. Weekend treks from Bangalore made easy." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/global.css" />
+  <link rel="stylesheet" href="css/login-modal.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/mobile-app.css" />
+  <style>
+    .contact-layout {
+      display: grid;
+      grid-template-columns: 1fr 1.4fr;
+      gap: var(--space-12);
+      align-items: start;
+    }
+    .contact-sidebar {
+      position: sticky;
+      top: calc(var(--nav-height) + var(--space-6));
+    }
+    .contact-card {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: var(--radius-lg);
+      padding: var(--space-6);
+      margin-bottom: var(--space-5);
+    }
+    .contact-card__icon { font-size: 2rem; margin-bottom: var(--space-3); display: block; }
+    .contact-card h4 { font-family: var(--font-display); font-size: var(--text-2xl); color: var(--offwhite); margin-bottom: var(--space-2); }
+    .contact-card p { font-size: var(--text-sm); color: rgba(245,240,232,0.55); margin-bottom: var(--space-4); line-height: 1.6; }
+    .wa-hero {
+      background: linear-gradient(135deg, #128c5e, #25D366);
+      border-radius: var(--radius-lg);
+      padding: var(--space-8) var(--space-6);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .wa-hero::before {
+      content: '💬';
+      position: absolute;
+      right: var(--space-4);
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 80px;
+      opacity: 0.15;
+    }
+    .wa-hero h3 { font-size: var(--text-4xl); color: var(--white); margin-bottom: var(--space-2); }
+    .wa-hero p { color: rgba(255,255,255,0.8); font-size: var(--text-sm); margin-bottom: var(--space-5); }
+    .faq-list { display: flex; flex-direction: column; }
+    .insta-embed {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: var(--radius-lg);
+      padding: var(--space-8);
+      text-align: center;
+    }
+    .insta-embed__icon { font-size: 3rem; margin-bottom: var(--space-3); display: block; }
+    .insta-embed h4 { font-family: var(--font-display); font-size: var(--text-3xl); color: var(--offwhite); margin-bottom: var(--space-2); }
+    .insta-embed p { font-size: var(--text-sm); color: rgba(245,240,232,0.55); margin-bottom: var(--space-5); }
+    @media (max-width: 900px) {
+      .contact-layout { grid-template-columns: 1fr; }
+      .contact-sidebar { position: static; }
+    }
+  </style>
+</head>
+<body>
+
+<header class="mobile-header" id="mobile-header">
+  <a href="index.html" class="mobile-header__logo">Travell<span>ari</span></a>
+  <div class="mobile-header__actions"><a href="profile.html" class="mobile-header__btn">👤</a></div>
+</header>
+
+<div class="page-transition" id="page-transition"></div>
+
+<nav class="nav nav--transparent" id="main-nav">
+  <div class="nav__inner">
+    <a href="index.html" class="nav__logo">Travell<span>ari</span></a>
+    <div class="nav__links">
+      <a href="trips.html" class="nav__link">Trips</a>
+      <a href="how-it-works.html" class="nav__link">How It Works</a>
+      <a href="activities.html" class="nav__link">Activities</a>
+      <a href="community.html" class="nav__link">Community</a>
+      <a href="about.html" class="nav__link">About</a>
+      <a href="contact.html" class="nav__link nav__link--active">FAQ</a>
+    </div>
+    <a href="trips.html" class="nav__cta btn-shimmer">Find Your Batch</a>
+    <button class="nav__burger" id="nav-burger"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+<div class="nav__mobile" id="nav-mobile">
+  <a href="trips.html" class="nav__mobile-link">Trips</a>
+  <a href="how-it-works.html" class="nav__mobile-link">How It Works</a>
+  <a href="activities.html" class="nav__mobile-link">Activities</a>
+  <a href="community.html" class="nav__mobile-link">Community</a>
+  <a href="about.html" class="nav__mobile-link">About</a>
+  <a href="contact.html" class="nav__mobile-link">FAQ</a>
+  <a href="trips.html" class="btn btn--primary btn-shimmer" style="margin-top:1rem;">Find Your Batch →</a>
+</div>
+
+<section class="page-hero">
+  <div class="page-hero__content container">
+    <span class="section-label anim-fade-up">Got Questions?</span>
+    <h1 class="anim-fade-up">We've Got<br /><span>Answers.</span></h1>
+    <p class="anim-fade-up">Or just WhatsApp us. We're actual humans who reply.</p>
+  </div>
+</section>
+
+<section class="section section--dark">
+  <div class="container">
+    <div class="contact-layout">
+
+      <!-- Sidebar -->
+      <div class="contact-sidebar">
+        <div class="contact-card anim-fade-right">
+          <span class="contact-card__icon">📱</span>
+          <h4>WHATSAPP US</h4>
+          <p>Fastest way to reach us. We reply within an hour during working hours (9am–9pm).</p>
+          <a href="https://wa.me/919876543210?text=Hey%20Travellari!%20I%20have%20a%20question."
+             class="btn btn--primary btn-shimmer btn--block" id="contact-wa-btn" target="_blank" rel="noopener">
+            Chat on WhatsApp →
+          </a>
+        </div>
+        <div class="contact-card anim-fade-right">
+          <span class="contact-card__icon">📧</span>
+          <h4>EMAIL US</h4>
+          <p>For formal queries, partnerships, or anything that needs a paper trail.</p>
+          <a href="mailto:hello@meetnmove.in" class="btn btn--outline btn--block" id="contact-email-btn">
+            hello@meetnmove.in
+          </a>
+        </div>
+        <div class="insta-embed anim-fade-right">
+          <span class="insta-embed__icon">📸</span>
+          <h4>@TRAVELLARI</h4>
+          <p>Real photos. Real people. Real trips. Follow us on Instagram for daily drops.</p>
+          <a href="https://instagram.com/travellari" class="btn btn--outline-sunrise btn--block" id="instagram-link" target="_blank" rel="noopener">
+            Follow on Instagram →
+          </a>
+        </div>
+      </div>
+
+      <!-- FAQ -->
+      <div>
+        <div class="section-header anim-fade-up">
+          <span class="section-label">Frequently Asked</span>
+          <h2 class="text-offwhite">Quick <span style="color:var(--sunrise)">Answers.</span></h2>
+        </div>
+
+        <div class="faq-list anim-fade-up">
+
+          <div class="faq-item">
+            <button class="faq-trigger" id="faq-1">
+              <span>What's included in the trip price?</span>
+              <span>+</span>
+            </button>
+            <div class="faq-body">
+              <p>Everything. Pickup and drop from Bangalore, accommodation, all meals (breakfast, lunch, dinner + evening chai), certified guide fees, equipment for activities, competition prizes, and a trip photographer. You literally just need to show up.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-trigger" id="faq-2">
+              <span>Can I book solo? Will I know anyone?</span>
+              <span>+</span>
+            </button>
+            <div class="faq-body">
+              <p>Yes, and that's kind of the point. Most of our travelers book solo. Once you're confirmed, you get added to the batch WhatsApp group where your 9 fellow travelers are. By the time you meet at the pickup point, you'll already know the vibe.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-trigger" id="faq-3">
+              <span>What is the cancellation policy?</span>
+              <span>+</span>
+            </button>
+            <div class="faq-body">
+              <p>Cancel 7+ days before → full refund. Cancel 3–7 days before → 50% refund. Cancel less than 3 days before → no refund, but you can transfer your slot to someone else. Weather-related cancellations get full refunds or a rebooking option.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-trigger" id="faq-4">
+              <span>What level of fitness do I need?</span>
+              <span>+</span>
+            </button>
+            <div class="faq-body">
+              <p>Depends on the trip. Easy trips (like Nandi Hills) are accessible to anyone who can walk for 4–5 hours. Hard trips (like Kudremukh) need some basic fitness. Check the difficulty tag on each card. If unsure, WhatsApp us and we'll tell you honestly.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-trigger" id="faq-5">
+              <span>What should I pack?</span>
+              <span>+</span>
+            </button>
+            <div class="faq-body">
+              <p>We send a detailed packing list on WhatsApp 72 hours before the trip. General rule: sturdy shoes, light layers, rain poncho (Ghats weather is unpredictable), basic meds, power bank, and your ID. Don't overpack — you'll need to carry it.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-trigger" id="faq-6">
+              <span>Is the trip safe for women traveling solo?</span>
+              <span>+</span>
+            </button>
+            <div class="faq-body">
+              <p>Yes. Safety is non-negotiable for us. Mixed batches are common and everyone is vetted through booking. Our guides are trained. Live location is always shared. 40% of our regular travelers are women who book solo — and many say it's the best decision they made.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-trigger" id="faq-7">
+              <span>How do I pay? Is it secure?</span>
+              <span>+</span>
+            </button>
+            <div class="faq-body">
+              <p>We use Razorpay — India's most trusted payment gateway. UPI, cards, net banking, wallets — all accepted. Payment confirmation comes to your WhatsApp and email within 60 seconds.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-trigger" id="faq-8">
+              <span>What if the trip gets cancelled by Travellari?</span>
+              <span>+</span>
+            </button>
+            <div class="faq-body">
+              <p>If we cancel for any reason (weather, guide unavailability, force majeure), you get a full refund within 48 hours or can rebook on any future trip. We'll always communicate at least 24 hours before departure.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-trigger" id="faq-9">
+              <span>I want to bring my whole office team. Can we book a private batch?</span>
+              <span>+</span>
+            </button>
+            <div class="faq-body">
+              <p>Yes! Private batch bookings are available for groups of 8–15. Custom itinerary, your own guide, your own schedule. WhatsApp us for a quote. Corporate teams love this — it's way better than team-building in a conference room.</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Final CTA -->
+<section class="section bg-offwhite" style="text-align:center">
+  <div class="container">
+    <div class="anim-fade-up">
+      <span class="section-label">Still Have Questions?</span>
+      <h2 class="text-charcoal" style="margin-bottom:var(--space-3)">Just <span style="color:var(--sunrise)">Ask Us.</span></h2>
+      <p style="max-width:400px;margin:0 auto var(--space-8)">Seriously. WhatsApp us. No bots, no call centers. Just us.</p>
+      <a href="https://wa.me/919876543210?text=Hey%20Travellari!%20I%20have%20a%20question."
+         class="btn btn--primary btn--lg btn-shimmer" id="contact-final-wa" target="_blank" rel="noopener">
+        WhatsApp Us Now →
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <svg class="footer__mountain" viewBox="0 0 1440 250" preserveAspectRatio="none"><path d="M0,250 L0,180 L120,120 L240,160 L360,80 L480,140 L600,60 L720,110 L840,50 L960,120 L1080,70 L1200,130 L1320,90 L1440,150 L1440,250 Z" fill="white"/></svg>
+  <div class="footer__inner container">
+    <div class="footer__grid">
+      <div><div class="footer__brand-name">Travell<span>ari</span></div><p class="footer__tagline">Built by Bangaloreans who were tired of planning trips alone.</p></div>
+      <div><div class="footer__col-title">Explore</div><div class="footer__links"><a href="trips.html" class="footer__link">Upcoming Trips</a><a href="activities.html" class="footer__link">Activities</a><a href="community.html" class="footer__link">Leaderboard</a></div></div>
+      <div><div class="footer__col-title">Company</div><div class="footer__links"><a href="about.html" class="footer__link">About Us</a><a href="contact.html" class="footer__link">Contact</a></div></div>
+      <div><div class="footer__col-title">Contact</div><div class="footer__links"><a href="https://wa.me/919876543210" class="footer__link">WhatsApp Us</a><a href="mailto:hello@meetnmove.in" class="footer__link">hello@meetnmove.in</a></div></div>
+    </div>
+    <div class="footer__bottom"><p class="footer__copy">© 2025 Travellari. Escape the traffic. Keep the chai. 🍵</p></div>
+  </div>
+</footer>
+
+<a href="https://wa.me/919876543210?text=Hey%20Travellari!%20I%20want%20to%20book%20a%20trip." class="whatsapp-btn" aria-label="Chat on WhatsApp" target="_blank" rel="noopener">
+  <div class="whatsapp-btn__pulse"></div>
+  <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.570-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347M12 0C5.373 0 0 5.373 0 12c0 2.122.553 4.107 1.515 5.832L0 24l6.335-1.48A11.934 11.934 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0"/></svg>
+</a>
+
+<nav class="bottom-nav" aria-label="App navigation">
+  <a href="index.html" class="bottom-nav__tab"><span class="bottom-nav__icon">🏠</span><span class="bottom-nav__label">Home</span><span class="bottom-nav__dot"></span></a>
+  <a href="trips.html" class="bottom-nav__tab"><span class="bottom-nav__icon">🏕️</span><span class="bottom-nav__label">Trips</span><span class="bottom-nav__dot"></span></a>
+  <a href="bookings.html" class="bottom-nav__tab"><span class="bottom-nav__icon">🎟️</span><span class="bottom-nav__label">Bookings</span><span class="bottom-nav__dot"></span></a>
+  <a href="profile.html" class="bottom-nav__tab"><span class="bottom-nav__icon">👤</span><span class="bottom-nav__label">Profile</span><span class="bottom-nav__dot"></span></a>
+</nav>
+
+<script src="js/animations.js"></script>
+<script src="js/main.js"></script>
+<script src="js/login-modal.js" defer></script>
+</body>
+</html>
