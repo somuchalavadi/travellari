@@ -1,0 +1,73 @@
+export const TRIPS = [
+  {
+    id: 1,
+    name: 'Coorg',
+    date: 'May 3–4',
+    price: '₹3,499',
+    activity: 'Coffee Trail & River Rapids',
+    difficulty: 'Moderate',
+    slots: 4,
+    totalSlots: 10,
+    image: './assets/trip-trekking.jpg',
+  },
+  {
+    id: 2,
+    name: 'Chikmagalur',
+    date: 'May 10–11',
+    price: '₹3,999',
+    activity: 'Peak Hike & Sunrise Camp',
+    difficulty: 'Hard',
+    slots: 2,
+    totalSlots: 10,
+    image: './assets/hero-bg.jpg',
+  },
+  {
+    id: 3,
+    name: 'Nandi Hills',
+    date: 'May 17–18',
+    price: '₹2,499',
+    activity: 'Dawn Cycle & Fog Run',
+    difficulty: 'Easy',
+    slots: 7,
+    totalSlots: 10,
+    image: './assets/trip-cycling.jpg',
+  },
+  {
+    id: 4,
+    name: 'Kudremukh',
+    date: 'May 24–25',
+    price: '₹4,299',
+    activity: 'Grassland Trek & Waterfall Swim',
+    difficulty: 'Hard',
+    slots: 3,
+    totalSlots: 10,
+    image: './assets/activity-trek.jpg',
+  },
+  {
+    id: 5,
+    name: 'Sakleshpur',
+    date: 'May 31',
+    price: '₹2,999',
+    activity: 'Railway Cycle & Jungle Walk',
+    difficulty: 'Moderate',
+    slots: 5,
+    totalSlots: 10,
+    image: './assets/trip-camping.jpg',
+  },
+  {
+    id: 6,
+    name: 'Bheemeshwari',
+    date: 'Jun 7–8',
+    price: '₹3,799',
+    activity: 'River Kayak & Cliff Camp',
+    difficulty: 'Moderate',
+    slots: 6,
+    totalSlots: 10,
+    image: './assets/team.jpg',
+  },
+];
+
+export const SHEETS_URL =
+  'https://script.google.com/macros/s/AKfycbxvubh2v9PFVXsL1QJ-0mrHEa5V6Sug-gtCp0mnYZ1s-RARGBQFGkO8zk_7Qrp3YW9R/exec';
+
+export const WA_NUMBER = '917259354415';

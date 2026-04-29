@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="theme-color" content="#1a3c2e">
+  <link rel="manifest" href="manifest.json">
+  <title>Community & Leaderboard — Travellari Bangalore Travelers</title>
+  <meta name="description" content="Travellari community: top traveler leaderboard, achievement badges, past trip photo wall, and referral rewards. Join the tribe of Bangalore weekend adventurers." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/global.css" />
+  <link rel="stylesheet" href="css/login-modal.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/mobile-app.css" />
+  <style>
+    .leaderboard-wrap { max-width: 640px; }
+    .leaderboard-list { display: flex; flex-direction: column; gap: var(--space-3); }
+    .badges-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: var(--space-6);
+      justify-items: center;
+    }
+    .community-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-10);
+      align-items: start;
+    }
+    .photo-wall {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--space-2);
+    }
+    .photo-wall__item {
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      aspect-ratio: 1;
+    }
+    .photo-wall__item img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s var(--ease-smooth);
+    }
+    .photo-wall__item:hover img { transform: scale(1.08); }
+    @media (max-width: 768px) {
+      .badges-grid { grid-template-columns: repeat(4, 1fr); gap: var(--space-3); }
+      .community-layout { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 480px) {
+      .badges-grid { grid-template-columns: repeat(4, 1fr); gap: var(--space-2); }
+      .photo-wall { grid-template-columns: repeat(2, 1fr); }
+      .badge { width: 60px; height: 60px; font-size: 24px; }
+    }
+  </style>
+</head>
+<body>
+
+<header class="mobile-header" id="mobile-header">
+  <a href="index.html" class="mobile-header__logo">Travell<span>ari</span></a>
+  <div class="mobile-header__actions"><a href="profile.html" class="mobile-header__btn">👤</a></div>
+</header>
+
+<div class="page-transition" id="page-transition"></div>
+
+<nav class="nav nav--transparent" id="main-nav">
+  <div class="nav__inner">
+    <a href="index.html" class="nav__logo">Travell<span>ari</span></a>
+    <div class="nav__links">
+      <a href="trips.html" class="nav__link">Trips</a>
+      <a href="how-it-works.html" class="nav__link">How It Works</a>
+      <a href="activities.html" class="nav__link">Activities</a>
+      <a href="community.html" class="nav__link nav__link--active">Community</a>
+      <a href="about.html" class="nav__link">About</a>
+      <a href="contact.html" class="nav__link">FAQ</a>
+    </div>
+    <a href="trips.html" class="nav__cta btn-shimmer">Find Your Batch</a>
+    <button class="nav__burger" id="nav-burger"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+<div class="nav__mobile" id="nav-mobile">
+  <a href="trips.html" class="nav__mobile-link">Trips</a>
+  <a href="how-it-works.html" class="nav__mobile-link">How It Works</a>
+  <a href="activities.html" class="nav__mobile-link">Activities</a>
+  <a href="community.html" class="nav__mobile-link">Community</a>
+  <a href="about.html" class="nav__mobile-link">About</a>
+  <a href="contact.html" class="nav__mobile-link">FAQ</a>
+  <a href="trips.html" class="btn btn--primary btn-shimmer" style="margin-top:1rem;">Find Your Batch →</a>
+</div>
+
+<section class="page-hero">
+  <div class="page-hero__content container">
+    <span class="section-label anim-fade-up">The Tribe</span>
+    <h1 class="anim-fade-up">The People<br /><span>Behind the Mud.</span></h1>
+    <p class="anim-fade-up">Strangers on Trip 1. Squad on Trip 2. Family by Trip 5.</p>
+  </div>
+</section>
+
+<!-- Leaderboard + Badges Layout -->
+<section class="section section--dark">
+  <div class="container">
+    <div class="community-layout">
+
+      <!-- Leaderboard -->
+      <div>
+        <div class="section-header anim-fade-up">
+          <span class="section-label">Hall of Fame</span>
+          <h2 class="text-offwhite">Top Travelers<br /><span style="color:var(--sunrise)">This Month.</span></h2>
+        </div>
+        <div class="leaderboard-list stagger">
+          <div class="leaderboard-row anim-fade-up">
+            <span class="leaderboard-row__rank leaderboard-row__rank--1">01</span>
+            <div class="leaderboard-row__avatar">🧔</div>
+            <span class="leaderboard-row__name">Arjun Sharma</span>
+            <div>
+              <div class="leaderboard-row__trips">12</div>
+              <div class="leaderboard-row__trips-label">trips</div>
+            </div>
+          </div>
+          <div class="leaderboard-row anim-fade-up">
+            <span class="leaderboard-row__rank leaderboard-row__rank--2">02</span>
+            <div class="leaderboard-row__avatar">👩</div>
+            <span class="leaderboard-row__name">Priya Menon</span>
+            <div>
+              <div class="leaderboard-row__trips">10</div>
+              <div class="leaderboard-row__trips-label">trips</div>
+            </div>
+          </div>
+          <div class="leaderboard-row anim-fade-up">
+            <span class="leaderboard-row__rank leaderboard-row__rank--3">03</span>
+            <div class="leaderboard-row__avatar">👨</div>
+            <span class="leaderboard-row__name">Rohit Kumar</span>
+            <div>
+              <div class="leaderboard-row__trips">9</div>
+              <div class="leaderboard-row__trips-label">trips</div>
+            </div>
+          </div>
+          <div class="leaderboard-row anim-fade-up">
+            <span class="leaderboard-row__rank">04</span>
+            <div class="leaderboard-row__avatar">🧕</div>
+            <span class="leaderboard-row__name">Kavya Reddy</span>
+            <div>
+              <div class="leaderboard-row__trips">8</div>
+              <div class="leaderboard-row__trips-label">trips</div>
+            </div>
+          </div>
+          <div class="leaderboard-row anim-fade-up">
+            <span class="leaderboard-row__rank">05</span>
+            <div class="leaderboard-row__avatar">🧑</div>
+            <span class="leaderboard-row__name">Vikram Nair</span>
+            <div>
+              <div class="leaderboard-row__trips">7</div>
+              <div class="leaderboard-row__trips-label">trips</div>
+            </div>
+          </div>
+          <div class="leaderboard-row anim-fade-up">
+            <span class="leaderboard-row__rank">06</span>
+            <div class="leaderboard-row__avatar">👩</div>
+            <span class="leaderboard-row__name">Sneha Patel</span>
+            <div>
+              <div class="leaderboard-row__trips">6</div>
+              <div class="leaderboard-row__trips-label">trips</div>
+            </div>
+          </div>
+          <div class="leaderboard-row anim-fade-up">
+            <span class="leaderboard-row__rank">07</span>
+            <div class="leaderboard-row__avatar">🧔</div>
+            <span class="leaderboard-row__name">Aditya Singh</span>
+            <div>
+              <div class="leaderboard-row__trips">5</div>
+              <div class="leaderboard-row__trips-label">trips</div>
+            </div>
+          </div>
+          <div class="leaderboard-row anim-fade-up">
+            <span class="leaderboard-row__rank">08</span>
+            <div class="leaderboard-row__avatar">👩</div>
+            <span class="leaderboard-row__name">Meera Iyer</span>
+            <div>
+              <div class="leaderboard-row__trips">5</div>
+              <div class="leaderboard-row__trips-label">trips</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Photo Wall -->
+      <div>
+        <div class="section-header anim-fade-up">
+          <span class="section-label">Real Moments</span>
+          <h2 class="text-offwhite">The Proof Is<br /><span style="color:var(--sunrise)">In The Mud.</span></h2>
+        </div>
+        <div class="photo-wall stagger">
+          <div class="photo-wall__item anim-scale-in"><img src="assets/trip-trekking.jpg" alt="Trek moment" loading="lazy" /></div>
+          <div class="photo-wall__item anim-scale-in"><img src="assets/trip-cycling.jpg" alt="Cycling dawn" loading="lazy" /></div>
+          <div class="photo-wall__item anim-scale-in"><img src="assets/trip-camping.jpg" alt="Campfire" loading="lazy" /></div>
+          <div class="photo-wall__item anim-scale-in"><img src="assets/hero-bg.jpg" alt="Mountain trail" loading="lazy" /></div>
+          <div class="photo-wall__item anim-scale-in"><img src="assets/activity-trek.jpg" alt="Peak view" loading="lazy" /></div>
+          <div class="photo-wall__item anim-scale-in"><img src="assets/team.jpg" alt="Team photo" loading="lazy" /></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Achievement Badges -->
+<section class="section section--forest">
+  <div class="container">
+    <div class="section-header section-header--center anim-fade-up">
+      <span class="section-label">Earn Your Stripes</span>
+      <h2 class="text-offwhite">Achievement<br /><span style="color:var(--sunrise)">Badges.</span></h2>
+      <p>Every trip earns you a badge. Hover to learn how.</p>
+    </div>
+    <div class="badges-grid stagger">
+      <div class="badge-wrap">
+        <div class="badge badge--forest anim-badge">🏔️</div>
+        <span class="badge__tooltip">Complete 3 Trek trips</span>
+        <span class="badge__name">Summit Seeker</span>
+      </div>
+      <div class="badge-wrap">
+        <div class="badge badge--fire anim-badge">🔥</div>
+        <span class="badge__tooltip">Attend 2 overnight camps</span>
+        <span class="badge__name">Campfire King</span>
+      </div>
+      <div class="badge-wrap">
+        <div class="badge badge--gold anim-badge">🌟</div>
+        <span class="badge__tooltip">Book solo on 3 trips</span>
+        <span class="badge__name">Solo Brave</span>
+      </div>
+      <div class="badge-wrap">
+        <div class="badge badge--silver anim-badge">💪</div>
+        <span class="badge__tooltip">Join 3 Cycling trips</span>
+        <span class="badge__name">Power Cyclist</span>
+      </div>
+      <div class="badge-wrap">
+        <div class="badge badge--forest anim-badge">🌿</div>
+        <span class="badge__tooltip">Trek 5 forest routes</span>
+        <span class="badge__name">Forest Dweller</span>
+      </div>
+      <div class="badge-wrap">
+        <div class="badge badge--gold anim-badge">🏆</div>
+        <span class="badge__tooltip">Win 2 team events</span>
+        <span class="badge__name">Competition King</span>
+      </div>
+      <div class="badge-wrap">
+        <div class="badge badge--night anim-badge">💧</div>
+        <span class="badge__tooltip">Join 2 water trips</span>
+        <span class="badge__name">Water Warrior</span>
+      </div>
+      <div class="badge-wrap">
+        <div class="badge badge--night anim-badge">🌑</div>
+        <span class="badge__tooltip">2 back-to-back overnight trips</span>
+        <span class="badge__name">Night Owl</span>
+      </div>
+      <div class="badge-wrap">
+        <div class="badge badge--silver anim-badge">🚴</div>
+        <span class="badge__tooltip">Complete 100km of cycling trips</span>
+        <span class="badge__name">Chain Breaker</span>
+      </div>
+      <div class="badge-wrap">
+        <div class="badge badge--forest anim-badge">⛺</div>
+        <span class="badge__tooltip">Camp on 4 different trips</span>
+        <span class="badge__name">Tent Veteran</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Referral Banner -->
+<section class="section bg-offwhite">
+  <div class="container">
+    <div class="referral-banner anim-scale-in">
+      <div>
+        <h3>Bring a Friend.<br />Get ₹500 Off.</h3>
+        <p>Refer anyone who books a trip. Both of you get ₹500 off your next batch.</p>
+      </div>
+      <a href="https://wa.me/919876543210?text=Hey!%20I%20want%20to%20refer%20a%20friend%20for%20Travellari."
+         class="btn btn--forest btn-shimmer" id="referral-cta" target="_blank" rel="noopener">
+        Get Referral Link →
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <svg class="footer__mountain" viewBox="0 0 1440 250" preserveAspectRatio="none"><path d="M0,250 L0,180 L120,120 L240,160 L360,80 L480,140 L600,60 L720,110 L840,50 L960,120 L1080,70 L1200,130 L1320,90 L1440,150 L1440,250 Z" fill="white"/></svg>
+  <div class="footer__inner container">
+    <div class="footer__grid">
+      <div><div class="footer__brand-name">Travell<span>ari</span></div><p class="footer__tagline">Built by Bangaloreans who were tired of planning trips alone.</p></div>
+      <div><div class="footer__col-title">Explore</div><div class="footer__links"><a href="trips.html" class="footer__link">Upcoming Trips</a><a href="activities.html" class="footer__link">Activities</a><a href="community.html" class="footer__link">Leaderboard</a></div></div>
+      <div><div class="footer__col-title">Company</div><div class="footer__links"><a href="about.html" class="footer__link">About Us</a><a href="contact.html" class="footer__link">Contact</a></div></div>
+      <div><div class="footer__col-title">Contact</div><div class="footer__links"><a href="https://wa.me/919876543210" class="footer__link">WhatsApp Us</a><a href="mailto:hello@meetnmove.in" class="footer__link">hello@meetnmove.in</a></div></div>
+    </div>
+    <div class="footer__bottom"><p class="footer__copy">© 2025 Travellari. Escape the traffic. Keep the chai. 🍵</p></div>
+  </div>
+</footer>
+
+<a href="https://chat.whatsapp.com/BPIDhvaAHdaBFdVFMzWpI0?mode=gi_t" class="whatsapp-btn" aria-label="Chat on WhatsApp" target="_blank" rel="noopener">
+  <div class="whatsapp-btn__pulse"></div>
+  <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.570-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347M12 0C5.373 0 0 5.373 0 12c0 2.122.553 4.107 1.515 5.832L0 24l6.335-1.48A11.934 11.934 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0"/></svg>
+</a>
+
+<nav class="bottom-nav" aria-label="App navigation">
+  <a href="index.html" class="bottom-nav__tab"><span class="bottom-nav__icon"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M3 9.5L12 3l9 6.5V20a1 1 0 01-1 1H5a1 1 0 01-1-1V9.5z" stroke-linecap="round" stroke-linejoin="round"/><path d="M9 21V12h6v9" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="bottom-nav__label">Home</span><span class="bottom-nav__dot"></span></a>
+  <a href="trips.html" class="bottom-nav__tab"><span class="bottom-nav__icon"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M3 18l5-9 4 6 3-4 6 7H3z" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="bottom-nav__label">Trips</span><span class="bottom-nav__dot"></span></a>
+  <a href="bookings.html" class="bottom-nav__tab"><span class="bottom-nav__icon"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><rect x="2" y="7" width="20" height="14" rx="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M16 7V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v2" stroke-linecap="round" stroke-linejoin="round"/><line x1="12" y1="12" x2="12" y2="16" stroke-linecap="round"/><line x1="10" y1="14" x2="14" y2="14" stroke-linecap="round"/></svg></span><span class="bottom-nav__label">Bookings</span><span class="bottom-nav__dot"></span></a>
+  <a href="profile.html" class="bottom-nav__tab"><span class="bottom-nav__icon"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="8" r="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="bottom-nav__label">Profile</span><span class="bottom-nav__dot"></span></a>
+</nav>
+
+<script src="js/animations.js"></script>
+<script src="js/main.js"></script>
+<script src="js/login-modal.js" defer></script>
+</body>
+</html>

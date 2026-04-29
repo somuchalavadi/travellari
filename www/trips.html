@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="theme-color" content="#1a3c2e">
+  <link rel="manifest" href="manifest.json">
+  <title>Upcoming Batch Trips from Bangalore — Travellari</title>
+  <meta name="description" content="Browse and book upcoming group batch trips from Bangalore. Weekend treks, cycling rides, competitions. Coorg, Chikmagalur, Nandi Hills, Kudremukh and more." />
+  <meta name="keywords" content="weekend treks from Bangalore, group travel Bangalore, batch trips Bangalore, trek Coorg, Chikmagalur trek" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/global.css" />
+  <link rel="stylesheet" href="css/login-modal.css" />
+  <link rel="stylesheet" href="css/booking-modal.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/mobile-app.css" />
+  <style>
+    .trips-page-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--space-6);
+    }
+    @media (max-width: 1024px) { .trips-page-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 640px) { .trips-page-grid { grid-template-columns: 1fr; } }
+    .batch-card-wrap { display: flex; flex-direction: column; }
+    #trips-empty {
+      display: none;
+      text-align: center;
+      padding: var(--space-16) 0;
+      color: rgba(245,240,232,0.4);
+      font-size: var(--text-xl);
+      grid-column: 1 / -1;
+    }
+    .batch-card--full .batch-card__img-wrap { position: relative; }
+    .batch-card--full .batch-card__img-wrap::after {
+      content: 'BATCH FULL';
+      position: absolute;
+      inset: 0;
+      background: rgba(0,0,0,0.6);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-display);
+      font-size: var(--text-4xl);
+      color: var(--white);
+      letter-spacing: 0.1em;
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══ Mobile Header (mobile only) ══ -->
+<header class="mobile-header" id="mobile-header">
+  <a href="index.html" class="mobile-header__logo">Travell<span>ari</span></a>
+  <div class="mobile-header__actions">
+    <button class="mobile-header__btn" id="mh-bell-btn" aria-label="Notifications">🔔</button>
+    <a href="profile.html" class="mobile-header__btn" aria-label="Profile">👤</a>
+  </div>
+</header>
+
+<div class="page-transition" id="page-transition"></div>
+
+<nav class="nav nav--transparent" id="main-nav">
+  <div class="nav__inner">
+    <a href="index.html" class="nav__logo">Travell<span>ari</span></a>
+    <div class="nav__links">
+      <a href="trips.html" class="nav__link nav__link--active">Trips</a>
+      <a href="how-it-works.html" class="nav__link">How It Works</a>
+      <a href="activities.html" class="nav__link">Activities</a>
+      <a href="community.html" class="nav__link">Community</a>
+      <a href="about.html" class="nav__link">About</a>
+      <a href="contact.html" class="nav__link">FAQ</a>
+    </div>
+    <a href="trips.html" class="nav__cta btn-shimmer">Find Your Batch</a>
+    <button class="nav__burger" id="nav-burger"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+<div class="nav__mobile" id="nav-mobile">
+  <a href="trips.html" class="nav__mobile-link">Trips</a>
+  <a href="how-it-works.html" class="nav__mobile-link">How It Works</a>
+  <a href="activities.html" class="nav__mobile-link">Activities</a>
+  <a href="community.html" class="nav__mobile-link">Community</a>
+  <a href="about.html" class="nav__mobile-link">About</a>
+  <a href="contact.html" class="nav__mobile-link">FAQ</a>
+  <a href="trips.html" class="btn btn--primary btn-shimmer" style="margin-top:1rem;">Find Your Batch →</a>
+</div>
+
+<section class="page-hero">
+  <div class="page-hero__content container">
+    <span class="section-label anim-fade-up">Slots Filling Fast</span>
+    <h1 class="anim-fade-up">Upcoming<br /><span>Batches.</span></h1>
+    <p class="anim-fade-up">Pick your weekend. Pack a bag. We'll handle the rest.</p>
+  </div>
+</section>
+
+<section class="section section--dark">
+  <div class="container">
+    <!-- Filter Bar -->
+    <div class="filter-bar anim-fade-up">
+      <button class="filter-btn active" data-filter="all" id="filter-all">All Trips</button>
+      <button class="filter-btn" data-filter="trek" id="filter-trek">🥾 Trekking</button>
+      <button class="filter-btn" data-filter="cycle" id="filter-cycle">🚴 Cycling</button>
+      <button class="filter-btn" data-filter="water" id="filter-water">🛶 Water</button>
+      <button class="filter-btn" data-filter="easy" id="filter-easy">Easy</button>
+      <button class="filter-btn" data-filter="moderate" id="filter-moderate">Moderate</button>
+      <button class="filter-btn" data-filter="hard" id="filter-hard">Hard</button>
+    </div>
+
+    <div class="trips-page-grid stagger" id="trips-grid">
+
+      <!-- Coorg -->
+      <article class="batch-card-wrap anim-fade-up" data-category="trek" data-difficulty="moderate">
+        <div class="batch-card">
+          <div class="batch-card__img-wrap">
+            <img src="assets/trip-trekking.jpg" alt="Coorg Trek" class="batch-card__img" loading="lazy" />
+            <div class="batch-card__img-overlay"></div>
+            <span class="batch-card__date-badge">MAY 3–4</span>
+            <span class="batch-card__difficulty tag tag--moderate">Moderate</span>
+          </div>
+          <div class="batch-card__body">
+            <h3 class="batch-card__destination">COORG</h3>
+            <p style="font-size:var(--text-sm);color:var(--warm-grey);margin:0 0 var(--space-2)">Coffee Trail & River Rapids · 260km from Blr</p>
+            <div class="batch-card__activities"><span class="activity-icon">🥾</span><span class="activity-icon">🚴</span><span class="activity-icon">🏆</span></div>
+            <div class="slot-counter" data-total="10" data-filled="7">
+              <div class="slot-counter__label">
+                <span class="slot-counter__text">7/10 slots filled</span>
+                <span class="slot-counter__num">3</span>
+              </div>
+              <div class="slot-counter__bar"><div class="slot-counter__fill slot-counter__fill--warn"></div></div>
+            </div>
+          </div>
+          <div class="batch-card__footer">
+            <div><div class="batch-card__price">₹3,499</div><div class="batch-card__price-label">per person · all-in</div></div>
+            <button class="btn btn--primary btn-shimmer btn--sm" id="book-coorg-trips"
+              onclick="openConfirmModal({trip:'Coorg',date:'May 3–4',price:'₹3,499',activity:'Coffee Trail &amp; River Rapids',difficulty:'Moderate'})">Book Now</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Chikmagalur -->
+      <article class="batch-card-wrap anim-fade-up" data-category="trek" data-difficulty="hard">
+        <div class="batch-card">
+          <div class="batch-card__img-wrap">
+            <img src="assets/trip-camping.jpg" alt="Chikmagalur" class="batch-card__img" loading="lazy" />
+            <div class="batch-card__img-overlay"></div>
+            <span class="batch-card__date-badge">MAY 10–11</span>
+            <span class="batch-card__difficulty tag tag--hard">Hard</span>
+          </div>
+          <div class="batch-card__body">
+            <h3 class="batch-card__destination">CHIKMAGALUR</h3>
+            <p style="font-size:var(--text-sm);color:var(--warm-grey);margin:0 0 var(--space-2)">Peak Hike & Sunrise Camp · 250km from Blr</p>
+            <div class="batch-card__activities"><span class="activity-icon">🥾</span><span class="activity-icon">⛺</span><span class="activity-icon">🏆</span></div>
+            <div class="slot-counter" data-total="10" data-filled="9">
+              <div class="slot-counter__label">
+                <span class="slot-counter__text">9/10 slots filled</span>
+                <span class="slot-counter__num">1</span>
+              </div>
+              <div class="slot-counter__bar"><div class="slot-counter__fill slot-counter__fill--urgent"></div></div>
+            </div>
+          </div>
+          <div class="batch-card__footer">
+            <div><div class="batch-card__price">₹3,999</div><div class="batch-card__price-label">per person · all-in</div></div>
+            <button class="btn btn--primary btn-shimmer btn--sm" id="book-chik-trips"
+              onclick="openConfirmModal({trip:'Chikmagalur',date:'May 10–11',price:'₹3,999',activity:'Peak Hike &amp; Sunrise Camp',difficulty:'Hard'})">Book Now</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Nandi Hills -->
+      <article class="batch-card-wrap anim-fade-up" data-category="cycle" data-difficulty="easy">
+        <div class="batch-card">
+          <div class="batch-card__img-wrap">
+            <img src="assets/trip-cycling.jpg" alt="Nandi Hills" class="batch-card__img" loading="lazy" />
+            <div class="batch-card__img-overlay"></div>
+            <span class="batch-card__date-badge">MAY 17–18</span>
+            <span class="batch-card__difficulty tag tag--easy">Easy</span>
+          </div>
+          <div class="batch-card__body">
+            <h3 class="batch-card__destination">NANDI HILLS</h3>
+            <p style="font-size:var(--text-sm);color:var(--warm-grey);margin:0 0 var(--space-2)">Dawn Cycle & Fog Run · 60km from Blr</p>
+            <div class="batch-card__activities"><span class="activity-icon">🚴</span><span class="activity-icon">🏃</span><span class="activity-icon">🏆</span></div>
+            <div class="slot-counter" data-total="10" data-filled="4">
+              <div class="slot-counter__label">
+                <span class="slot-counter__text">4/10 slots filled</span>
+                <span class="slot-counter__num">6</span>
+              </div>
+              <div class="slot-counter__bar"><div class="slot-counter__fill"></div></div>
+            </div>
+          </div>
+          <div class="batch-card__footer">
+            <div><div class="batch-card__price">₹2,499</div><div class="batch-card__price-label">per person · all-in</div></div>
+            <button class="btn btn--primary btn-shimmer btn--sm" id="book-nandi-trips"
+              onclick="openConfirmModal({trip:'Nandi Hills',date:'May 17–18',price:'₹2,499',activity:'Dawn Cycle &amp; Fog Run',difficulty:'Easy'})">Book Now</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Kudremukh — FULL -->
+      <article class="batch-card-wrap anim-fade-up" data-category="trek" data-difficulty="hard">
+        <div class="batch-card batch-card--full">
+          <div class="batch-card__img-wrap">
+            <img src="assets/activity-trek.jpg" alt="Kudremukh Trek" class="batch-card__img" loading="lazy" />
+            <div class="batch-card__img-overlay"></div>
+            <span class="batch-card__date-badge">MAY 24–25</span>
+            <span class="batch-card__difficulty tag tag--hard">Hard</span>
+          </div>
+          <div class="batch-card__body">
+            <h3 class="batch-card__destination">KUDREMUKH</h3>
+            <p style="font-size:var(--text-sm);color:var(--warm-grey);margin:0 0 var(--space-2)">Grassland Trek & Waterfall Swim · 330km</p>
+            <div class="batch-card__activities"><span class="activity-icon">🥾</span><span class="activity-icon">💧</span><span class="activity-icon">🏆</span></div>
+            <div class="slot-counter" data-total="10" data-filled="10">
+              <div class="slot-counter__label">
+                <span class="slot-counter__text">Batch Full!</span>
+                <span class="slot-counter__num" style="color:#ef4444">0</span>
+              </div>
+              <div class="slot-counter__bar"><div class="slot-counter__fill slot-counter__fill--full" style="width:100%"></div></div>
+            </div>
+          </div>
+          <div class="batch-card__footer">
+            <div><div class="batch-card__price">₹4,299</div><div class="batch-card__price-label">per person · all-in</div></div>
+            <a class="btn btn--outline-sunrise btn--sm btn-waitlist" data-trip="Kudremukh Trek" id="waitlist-kudremukh"
+              href="https://wa.me/917259354415?text=Hi%20Travellari!%20Kudremukh%20(May%2024-25)%20-%20Grassland%20Trek%20%26%20Waterfall%20Swim%20-%20%E2%82%B94%2C299%20is%20Batch%20Full.%20Please%20add%20me%20to%20the%20waitlist!"
+              target="_blank" rel="noopener">Join Waitlist</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Sakleshpur -->
+      <article class="batch-card-wrap anim-fade-up" data-category="cycle" data-difficulty="moderate">
+        <div class="batch-card">
+          <div class="batch-card__img-wrap">
+            <img src="assets/trip-cycling.jpg" alt="Sakleshpur Cycle" class="batch-card__img" loading="lazy" />
+            <div class="batch-card__img-overlay"></div>
+            <span class="batch-card__date-badge">MAY 31</span>
+            <span class="batch-card__difficulty tag tag--moderate">Moderate</span>
+          </div>
+          <div class="batch-card__body">
+            <h3 class="batch-card__destination">SAKLESHPUR</h3>
+            <p style="font-size:var(--text-sm);color:var(--warm-grey);margin:0 0 var(--space-2)">Railway Cycle & Jungle Walk · 200km from Blr</p>
+            <div class="batch-card__activities"><span class="activity-icon">🚴</span><span class="activity-icon">🥾</span><span class="activity-icon">🏆</span></div>
+            <div class="slot-counter" data-total="10" data-filled="5">
+              <div class="slot-counter__label">
+                <span class="slot-counter__text">5/10 slots filled</span>
+                <span class="slot-counter__num">5</span>
+              </div>
+              <div class="slot-counter__bar"><div class="slot-counter__fill"></div></div>
+            </div>
+          </div>
+          <div class="batch-card__footer">
+            <div><div class="batch-card__price">₹2,999</div><div class="batch-card__price-label">per person · all-in</div></div>
+            <button class="btn btn--primary btn-shimmer btn--sm" id="book-sakle-trips"
+              onclick="openConfirmModal({trip:'Sakleshpur',date:'May 31',price:'₹2,999',activity:'Railway Cycle &amp; Jungle Walk',difficulty:'Moderate'})">Book Now</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Bheemeshwari -->
+      <article class="batch-card-wrap anim-fade-up" data-category="water" data-difficulty="moderate">
+        <div class="batch-card">
+          <div class="batch-card__img-wrap">
+            <img src="assets/trip-camping.jpg" alt="Bheemeshwari Kayak" class="batch-card__img" loading="lazy" />
+            <div class="batch-card__img-overlay"></div>
+            <span class="batch-card__date-badge">JUN 7–8</span>
+            <span class="batch-card__difficulty tag tag--moderate">Moderate</span>
+          </div>
+          <div class="batch-card__body">
+            <h3 class="batch-card__destination">BHEEMESHWARI</h3>
+            <p style="font-size:var(--text-sm);color:var(--warm-grey);margin:0 0 var(--space-2)">River Kayak & Cliff Camp · 100km from Blr</p>
+            <div class="batch-card__activities"><span class="activity-icon">🛶</span><span class="activity-icon">⛺</span><span class="activity-icon">🏆</span></div>
+            <div class="slot-counter" data-total="10" data-filled="3">
+              <div class="slot-counter__label">
+                <span class="slot-counter__text">3/10 slots filled</span>
+                <span class="slot-counter__num">7</span>
+              </div>
+              <div class="slot-counter__bar"><div class="slot-counter__fill"></div></div>
+            </div>
+          </div>
+          <div class="batch-card__footer">
+            <div><div class="batch-card__price">₹3,799</div><div class="batch-card__price-label">per person · all-in</div></div>
+            <button class="btn btn--primary btn-shimmer btn--sm" id="book-bheem-trips"
+              onclick="openConfirmModal({trip:'Bheemeshwari',date:'Jun 7–8',price:'₹3,799',activity:'River Kayak &amp; Cliff Camp',difficulty:'Moderate'})">Book Now</button>
+          </div>
+        </div>
+      </article>
+
+      <div id="trips-empty">No trips match that filter. <a href="#" onclick="document.getElementById('filter-all').click();return false;" style="color:var(--sunrise)">Clear filters →</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+  <svg class="footer__mountain" viewBox="0 0 1440 250" preserveAspectRatio="none"><path d="M0,250 L0,180 L120,120 L240,160 L360,80 L480,140 L600,60 L720,110 L840,50 L960,120 L1080,70 L1200,130 L1320,90 L1440,150 L1440,250 Z" fill="white"/></svg>
+  <div class="footer__inner container">
+    <div class="footer__grid">
+      <div><div class="footer__brand-name">Travell<span>ari</span></div><p class="footer__tagline">Built by Bangaloreans who were tired of planning trips alone.</p></div>
+      <div><div class="footer__col-title">Explore</div><div class="footer__links"><a href="trips.html" class="footer__link">Upcoming Trips</a><a href="activities.html" class="footer__link">Activities</a><a href="community.html" class="footer__link">Leaderboard</a></div></div>
+      <div><div class="footer__col-title">Company</div><div class="footer__links"><a href="about.html" class="footer__link">About Us</a><a href="contact.html" class="footer__link">Contact</a></div></div>
+      <div><div class="footer__col-title">Contact</div><div class="footer__links"><a href="https://wa.me/919876543210" class="footer__link">WhatsApp Us</a><a href="mailto:hello@meetnmove.in" class="footer__link">hello@meetnmove.in</a></div></div>
+    </div>
+    <div class="footer__bottom"><p class="footer__copy">© 2025 Travellari. Escape the traffic. Keep the chai. 🍵</p></div>
+  </div>
+</footer>
+
+<a href="https://chat.whatsapp.com/BPIDhvaAHdaBFdVFMzWpI0?mode=gi_t" class="whatsapp-btn" aria-label="Chat on WhatsApp" target="_blank" rel="noopener">
+  <div class="whatsapp-btn__pulse"></div>
+  <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.570-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347M12 0C5.373 0 0 5.373 0 12c0 2.122.553 4.107 1.515 5.832L0 24l6.335-1.48A11.934 11.934 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0"/></svg>
+</a>
+
+<!-- ══ Bottom Navigation (mobile only) ══ -->
+<div class="bottom-nav">
+  <a href="index.html" class="nav-tab">🏠<span>Home</span></a>
+  <a href="trips.html" class="nav-tab active">🧭<span>Trips</span></a>
+  <a href="bookings.html" class="nav-tab">🎟️<span>Bookings</span></a>
+  <a href="profile.html" class="nav-tab">👤<span>Profile</span></a>
+</div>
+
+<script src="js/slot-counter.js"></script>
+<script src="js/trip-filter.js"></script>
+<script src="js/animations.js"></script>
+<script src="js/main.js"></script>
+<script src="js/login-modal.js" defer></script>
+<script src="js/booking-tracker.js" defer></script>
+<script src="js/booking-modal.js" defer></script>
+</body>
+</html>
